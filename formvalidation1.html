@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Form Validations</title>
+    </head>
+    <body>
+        <h2>Registration Form</h2>
+        
+        <form onsubmit="return validateForm()">
+            <label>Full Name</label><br>
+            <input type="text" id="fullName" required><br><br>
+            <label>Age</label><br>
+            <input type="number" id="age" min="18" max="100" required><br><br>
+            <label>Email</label><br>
+            <input type="email" id="email" required><br><br>
+            <label>Password</label><br>
+            <input type="password" id="password" required><br><br>
+            <label>confirm password</label>
+            <input type="password" id="confirmpassword" required><br><br>
+            <label>Phone No:</label><br>
+            <input type="number" id="phoneno" required><br><br>
+            <label>Date of Birth</label>
+            <input type="date" id="dob" required><br><br>
+            <label>Country</label><br>
+            <select id="country" required>
+                <option value="">--Select--</option>
+                <option value="USA">USA</option>
+                <option value="INDIA">INDIA</option>
+            </select>
+            <input type="checkbox" id="terms" required>I accept the terms and conditions<br><br>
+            <button type="submit">Register</button>
+        </form>
+        <script>
+            function validateForm(){
+                const password=document.getElementById("password").value;
+                const confirmpassword=document.getElementById("confirmpassword").value;
+                const phoneno= document.getElementById("phoneno").value;
+                const dob= new Date(document.getElementById("dob").value)   ;
+                const today= new Date();
+                const age= today.getFullYear()- dob.getFullYear();
+                const country= document.getElementById("country").value;
+
+                if(password.length <8){
+                        alert("Password length is too short");
+                        return false;
+                }
+                if ( password !== confirmpassword ){
+                    alert("Passwords Dont match");
+                    return false;
+                }
+                const phonePattern=/^\d{10}$/;
+                if(!phonePattern.test(phoneno)){
+                    alert("Phone no must be at least 10 digits");
+                    return false;
+                }
+                if (age<18){
+                    alert("Underage!");
+                    return false;
+                }
+                if(country==""){
+                    alert("Please select a country");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </body>
+</html>
